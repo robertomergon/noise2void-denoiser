@@ -1,0 +1,26 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Datos y resultados (se regeneran)
+data/
+outputs/
+*.pt
+*.pth
+
+# Credenciales
+kaggle.json
+.kaggle/
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

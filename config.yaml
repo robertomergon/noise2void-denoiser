@@ -1,0 +1,44 @@
+# ============================================================
+#  Configuración del proyecto Noise2Void
+# ============================================================
+
+data:
+  # Slug del dataset de Kaggle (formato "usuario/nombre-dataset").
+  # Por defecto: Berkeley Segmentation Dataset (BSDS500), imágenes limpias.
+  # Alternativas reales con ruido:
+  #   - "sayedgamal99/smartphone-image-denoising-dataset-sidd"  (SIDD, ruido real)
+  #   - "balraj98/berkeley-segmentation-dataset-500-bsds500"     (limpio, por defecto)
+  kaggle_dataset: "balraj98/berkeley-segmentation-dataset-500-bsds500"
+  root: "data"                # carpeta local donde se enlazan/copian las imágenes
+  grayscale: true             # entrenar en escala de grises (true) o RGB (false)
+  val_split: 0.1              # fracción de imágenes para validación
+
+noise:
+  # Ruido sintético añadido a imágenes limpias para SIMULAR un escenario sin GT.
+  # Si tu dataset YA tiene ruido real, pon type: "none".
+  type: "gaussian"            # "gaussian" | "poisson" | "none"
+  sigma: 25                   # desviación estándar (0-255) para ruido gaussiano
+
+train:
+  patch_size: 64
+  patches_per_image: 8        # parches aleatorios extraídos por imagen y época
+  batch_size: 64               # aumentado para aprovechar la GPU (RTX 3060 6 GB)
+  epochs: 100
+  lr: 0.0004
+  num_workers: 0              # 0 en Windows evita problemas de multiprocessing
+  seed: 42
+  device: "cuda"              # "auto" | "cuda" | "cpu"
+
+n2v:
+  # Estrategia de enmascarado blind-spot de Noise2Void.
+  mask_ratio: 0.02            # fracción de píxeles enmascarados por parche (~2%)
+  neighborhood: 5             # ventana NxN para tomar el valor de reemplazo
+
+model:
+  base_channels: 48           # canales base de la U-Net
+  depth: 3                    # niveles de downsampling
+
+logging:
+  out_dir: "outputs"
+  save_every: 10              # guardar checkpoint cada N épocas
+  preview_samples: 4          # nº de imágenes en la rejilla de previsualización
